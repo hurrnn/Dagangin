@@ -1,0 +1,279 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Menu — Kasir Risol</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#EA580C',
+        'accent-container': '#FFF7ED',
+        'on-accent-container': '#9A3412',
+        'primary': '#C2410C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFEDD5',
+        'on-primary-container': '#7C2D12',
+        'surface': '#F8F9FA',
+        'surface-card': '#FFFFFF',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-surface flex flex-col relative pb-[84px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-20 bg-surface-card border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between">
+      <div class="flex flex-col">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Kelola Menu</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">7 varian risol</p>
+      </div>
+      <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" aria-label="Tambah varian baru" class="min-h-[44px] px-gutter-md py-gutter-sm rounded-DEFAULT bg-primary text-on-primary font-label text-label-md inline-flex items-center justify-center gap-gutter-xs hover:opacity-95 active:scale-[0.98] transition-transform duration-state-change">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+        <span data-design-text-token="label-md">Tambah</span>
+      </button>
+    </header>
+
+    <!-- Variant List -->
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-sm">
+      <!-- 1. Mayonnaise -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Mayonnaise</h2>
+          <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Rp 3.500</p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" aria-label="Edit Mayonnaise" class="w-10 h-10 rounded-full bg-surface-container text-on-surface inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">edit</span>
+          </button>
+          <button data-component-id="toggle-standard" data-component-type="toggle" data-component-variant="standard" type="button" role="switch" aria-checked="true" aria-label="Aktifkan Mayonnaise" onclick="toggleSwitch(this)" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary transition-colors duration-state-change">
+            <span class="pointer-events-none inline-block h-6 w-6 translate-x-5 rounded-full bg-surface-card shadow-sm transition-transform duration-state-change"></span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 2. Mentai -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Mentai</h2>
+          <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Rp 3.500</p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" aria-label="Edit Mentai" class="w-10 h-10 rounded-full bg-surface-container text-on-surface inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">edit</span>
+          </button>
+          <button data-component-id="toggle-standard" data-component-type="toggle" data-component-variant="standard" type="button" role="switch" aria-checked="true" aria-label="Aktifkan Mentai" onclick="toggleSwitch(this)" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary transition-colors duration-state-change">
+            <span class="pointer-events-none inline-block h-6 w-6 translate-x-5 rounded-full bg-surface-card shadow-sm transition-transform duration-state-change"></span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 3. Bolognese -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Bolognese</h2>
+          <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Rp 3.500</p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" aria-label="Edit Bolognese" class="w-10 h-10 rounded-full bg-surface-container text-on-surface inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">edit</span>
+          </button>
+          <button data-component-id="toggle-standard" data-component-type="toggle" data-component-variant="standard" type="button" role="switch" aria-checked="true" aria-label="Aktifkan Bolognese" onclick="toggleSwitch(this)" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary transition-colors duration-state-change">
+            <span class="pointer-events-none inline-block h-6 w-6 translate-x-5 rounded-full bg-surface-card shadow-sm transition-transform duration-state-change"></span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 4. Coklat (Inactive example) -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-md text-on-surface-variant" data-design-text-token="title-md">Coklat</h2>
+          <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Rp 3.500 · Nonaktif</p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" aria-label="Edit Coklat" class="w-10 h-10 rounded-full bg-surface-container text-on-surface inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">edit</span>
+          </button>
+          <button data-component-id="toggle-standard" data-component-type="toggle" data-component-variant="standard" type="button" role="switch" aria-checked="false" aria-label="Aktifkan Coklat" onclick="toggleSwitch(this)" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-surface-container-high transition-colors duration-state-change">
+            <span class="pointer-events-none inline-block h-6 w-6 translate-x-0 rounded-full bg-surface-card shadow-sm transition-transform duration-state-change"></span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 5. Matcha -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Matcha</h2>
+          <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Rp 4.000</p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" aria-label="Edit Matcha" class="w-10 h-10 rounded-full bg-surface-container text-on-surface inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">edit</span>
+          </button>
+          <button data-component-id="toggle-standard" data-component-type="toggle" data-component-variant="standard" type="button" role="switch" aria-checked="true" aria-label="Aktifkan Matcha" onclick="toggleSwitch(this)" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary transition-colors duration-state-change">
+            <span class="pointer-events-none inline-block h-6 w-6 translate-x-5 rounded-full bg-surface-card shadow-sm transition-transform duration-state-change"></span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 6. Double Cheese -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Double Cheese</h2>
+          <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Rp 4.000</p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" aria-label="Edit Double Cheese" class="w-10 h-10 rounded-full bg-surface-container text-on-surface inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">edit</span>
+          </button>
+          <button data-component-id="toggle-standard" data-component-type="toggle" data-component-variant="standard" type="button" role="switch" aria-checked="true" aria-label="Aktifkan Double Cheese" onclick="toggleSwitch(this)" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary transition-colors duration-state-change">
+            <span class="pointer-events-none inline-block h-6 w-6 translate-x-5 rounded-full bg-surface-card shadow-sm transition-transform duration-state-change"></span>
+          </button>
+        </div>
+      </article>
+
+      <!-- 7. Ayam Suwir Pedas -->
+      <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-card border border-outline-variant rounded-lg p-gutter-md flex items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ayam Suwir Pedas</h2>
+          <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">Rp 4.000</p>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" aria-label="Edit Ayam Suwir Pedas" class="w-10 h-10 rounded-full bg-surface-container text-on-surface inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">edit</span>
+          </button>
+          <button data-component-id="toggle-standard" data-component-type="toggle" data-component-variant="standard" type="button" role="switch" aria-checked="true" aria-label="Aktifkan Ayam Suwir Pedas" onclick="toggleSwitch(this)" class="relative inline-flex h-7 w-12 shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-primary transition-colors duration-state-change">
+            <span class="pointer-events-none inline-block h-6 w-6 translate-x-5 rounded-full bg-surface-card shadow-sm transition-transform duration-state-change"></span>
+          </button>
+        </div>
+      </article>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Navigasi Utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] h-[64px] z-40 bg-surface-card border-t border-outline-variant grid grid-cols-3 items-center">
+      <a href="../kasir/Kasir.html" class="h-full flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">point_of_sale</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Kasir</span>
+      </a>
+      <a href="../rekap-harian/RekapHarian.html" class="h-full flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">receipt_long</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Rekap</span>
+      </a>
+      <a href="../kelola-menu/KelolaMenu.html" class="h-full flex flex-col items-center justify-center gap-gutter-xs text-primary" aria-current="page">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">restaurant_menu</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Menu</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function toggleSwitch(btn) {
+      const checked = btn.getAttribute('aria-checked') === 'true';
+      const next = !checked;
+      btn.setAttribute('aria-checked', String(next));
+      const thumb = btn.querySelector('span');
+      const card = btn.closest('article');
+      const title = card.querySelector('h2');
+      const priceEl = card.querySelector('p');
+      const basePrice = priceEl.textContent.split(' · ')[0];
+
+      if (next) {
+        btn.classList.remove('bg-surface-container-high');
+        btn.classList.add('bg-primary');
+        thumb.classList.remove('translate-x-0');
+        thumb.classList.add('translate-x-5');
+        title.classList.remove('text-on-surface-variant');
+        title.classList.add('text-on-surface');
+        priceEl.textContent = basePrice;
+      } else {
+        btn.classList.remove('bg-primary');
+        btn.classList.add('bg-surface-container-high');
+        thumb.classList.remove('translate-x-5');
+        thumb.classList.add('translate-x-0');
+        title.classList.remove('text-on-surface');
+        title.classList.add('text-on-surface-variant');
+        priceEl.textContent = basePrice + ' · Nonaktif';
+      }
+    }
+  </script>
+
+
+</body></html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rekap Harian — Kasir Risol</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#EA580C',
+        'accent-container': '#FFF7ED',
+        'on-accent-container': '#9A3412',
+        'primary': '#C2410C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#FFEDD5',
+        'on-primary-container': '#7C2D12',
+        'surface': '#F8F9FA',
+        'surface-card': '#FFFFFF',
+        'surface-container': '#F1F5F9',
+        'surface-container-high': '#E2E8F0',
+        'on-surface': '#0F172A',
+        'on-surface-variant': '#475569',
+        'outline': '#94A3B8',
+        'outline-variant': '#E2E8F0',
+        'success': '#047857',
+        'on-success': '#FFFFFF',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEF2F2',
+        'on-error-container': '#991B1B',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '14px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '20px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'body-lg': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-surface flex flex-col relative pb-[84px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-20 bg-surface-card border-b border-outline-variant px-page-margin py-gutter-md flex items-center justify-between">
+      <div class="flex flex-col">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Rekap Harian</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Senin, 28 Des 2026</p>
+      </div>
+      <div class="px-gutter-md py-gutter-xs rounded-full bg-surface-container text-on-surface font-label text-label-md inline-flex items-center gap-gutter-xs tabular-nums">
+        <span data-design-text-token="label-md">29 Transaksi</span>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Primary Revenue + Pieces Sold -->
+      <section class="grid grid-cols-1 gap-gutter-md">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline-variant rounded-lg p-gutter-lg flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <p class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total Omzet Hari Ini</p>
+            <h2 class="font-display text-display-lg-mobile text-on-surface tabular-nums" data-design-text-token="display-lg-mobile">Rp 427.500</h2>
+          </div>
+          <div class="bg-accent-container text-on-accent-container rounded-lg px-gutter-md py-gutter-sm flex flex-col items-end">
+            <span class="font-label text-label-md" data-design-text-token="label-md">Terjual</span>
+            <span class="font-headline text-headline-md tabular-nums" data-design-text-token="headline-md">115 pcs</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Tunai vs QRIS Cards -->
+      <section class="grid grid-cols-2 gap-gutter-md items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm h-full">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Tunai</span>
+            <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">payments</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <p class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">Rp 283.500</p>
+            <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">19 transaksi</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-card border border-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-sm h-full">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">QRIS</span>
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">qr_code_2</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <p class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">Rp 144.000</p>
+            <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">10 transaksi</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Best-Selling Variants -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Varian Terlaris</h2>
+        <div class="bg-surface-card border border-outline-variant rounded-lg divide-y divide-outline-variant">
+          <div class="px-gutter-lg py-gutter-md flex items-center justify-between">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-7 h-7 rounded-full bg-accent-container text-on-accent-container font-label text-label-md inline-flex items-center justify-center tabular-nums" data-design-text-token="label-md">1</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Mayonnaise</span>
+            </div>
+            <span class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">34 pcs</span>
+          </div>
+          <div class="px-gutter-lg py-gutter-md flex items-center justify-between">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-7 h-7 rounded-full bg-surface-container text-on-surface font-label text-label-md inline-flex items-center justify-center tabular-nums" data-design-text-token="label-md">2</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ayam Suwir Pedas</span>
+            </div>
+            <span class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">27 pcs</span>
+          </div>
+          <div class="px-gutter-lg py-gutter-md flex items-center justify-between">
+            <div class="flex items-center gap-gutter-md">
+              <span class="w-7 h-7 rounded-full bg-surface-container text-on-surface font-label text-label-md inline-flex items-center justify-center tabular-nums" data-design-text-token="label-md">3</span>
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Mentai</span>
+            </div>
+            <span class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">22 pcs</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Transaction History -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Riwayat Transaksi</h2>
+        <div class="bg-surface-card border border-outline-variant rounded-lg divide-y divide-outline-variant">
+          <div class="px-gutter-lg py-gutter-md flex items-center justify-between">
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">14:32</span>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Tunai</span>
+            </div>
+            <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">Rp 18.500</span>
+          </div>
+          <div class="px-gutter-lg py-gutter-md flex items-center justify-between">
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">14:25</span>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-accent-container text-on-accent-container font-label text-label-md" data-design-text-token="label-md">QRIS</span>
+            </div>
+            <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">Rp 11.000</span>
+          </div>
+          <div class="px-gutter-lg py-gutter-md flex items-center justify-between">
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">14:18</span>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-success-container text-on-success-container font-label text-label-md" data-design-text-token="label-md">Tunai</span>
+            </div>
+            <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">Rp 22.000</span>
+          </div>
+          <div class="px-gutter-lg py-gutter-md flex items-center justify-between">
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">14:04</span>
+              <span class="px-gutter-sm py-0.5 rounded-sm bg-accent-container text-on-accent-container font-label text-label-md" data-design-text-token="label-md">QRIS</span>
+            </div>
+            <span class="font-title text-title-md text-on-surface tabular-nums" data-design-text-token="title-md">Rp 15.000</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Navigasi Utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] h-[64px] z-40 bg-surface-card border-t border-outline-variant grid grid-cols-3 items-center">
+      <a href="../kasir/Kasir.html" class="h-full flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">point_of_sale</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Kasir</span>
+      </a>
+      <a href="../rekap-harian/RekapHarian.html" class="h-full flex flex-col items-center justify-center gap-gutter-xs text-primary" aria-current="page">
+        <span class="material-symbols-outlined text-[24px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">receipt_long</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Rekap</span>
+      </a>
+      <a href="../kelola-menu/KelolaMenu.html" class="h-full flex flex-col items-center justify-center gap-gutter-xs text-on-surface-variant hover:text-on-surface">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">restaurant_menu</span>
+        <span class="font-label text-label-md" data-design-text-token="label-md">Menu</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>

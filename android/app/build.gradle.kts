@@ -39,7 +39,7 @@ val validateReleaseSigning = tasks.register("validateReleaseSigning") {
 }
 
 tasks.configureEach {
-    if (name in setOf("packageRelease", "packageReleaseBundle", "packageReleaseUniversalApk")) {
+    if (name in setOf("packageResmiRelease", "bundleResmiRelease")) {
         dependsOn(validateReleaseSigning)
     }
 }
@@ -74,11 +74,20 @@ android {
         versionName = flutter.versionName
     }
 
-    buildTypes {
-        release {
+    flavorDimensions += "distribution"
+    productFlavors {
+        create("transisi") {
+            dimension = "distribution"
+            applicationId = "com.example.aplikasi_dagang"
+            signingConfig = signingConfigs.getByName("debug")
+        }
+        create("resmi") {
+            dimension = "distribution"
+            applicationId = "com.hurrnn.dagangin"
             signingConfig = signingConfigs.getByName("release")
         }
     }
+
 }
 
 kotlin {

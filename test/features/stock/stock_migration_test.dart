@@ -45,6 +45,7 @@ void main() {
     );
     final database = AppDatabase(executor);
     addTearDown(database.close);
+    expect(database.schemaVersion, 3);
 
     final product = await database.select(database.products).getSingle();
     final transaction = await database
@@ -54,6 +55,7 @@ void main() {
     expect(product.name, 'Mayonnaise');
     expect(transaction.id, 9);
     expect(item.subtotal, 3500);
+    expect(await database.readStoreName(), isNull);
 
     await database
         .into(database.dailyStockEntries)

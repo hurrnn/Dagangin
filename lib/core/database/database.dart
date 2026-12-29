@@ -11,7 +11,13 @@ part 'product_queries.dart';
 part 'transaction_queries.dart';
 
 @DriftDatabase(
-  tables: [Products, Transactions, TransactionItems, DailyStockEntries],
+  tables: [
+    Products,
+    Transactions,
+    TransactionItems,
+    DailyStockEntries,
+    AppSettings,
+  ],
 )
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
@@ -27,7 +33,7 @@ class AppDatabase extends _$AppDatabase {
       );
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -42,8 +48,26 @@ class AppDatabase extends _$AppDatabase {
       if (from < 2) {
         await m.createTable(dailyStockEntries);
       }
+      if (from < 3) {
+        await m.createTable(appSettings);
+      }
     },
   );
+
+  Future<String?> readStoreName() async {
+    final setting = await (select(
+      appSettings,
+    )..where((row) => row.key.equals('store_name'))).getSingleOrNull();
+    return setting?.value;
+  }
+
+  Future<void> saveStoreName(String name) async {
+    await transaction(() async {
+      await into(appSettings).insertOnConflictUpdate(
+        AppSettingsCompanion.insert(key: 'store_name', value: name),
+      );
+    });
+  }
 
   Future<void> _seedProducts() async {
     await batch((batch) {

@@ -101,6 +101,10 @@ class ProductCard extends StatelessWidget {
                       tooltip: 'Kurangi ${product.name}',
                       icon: const Icon(Icons.remove),
                       color: AppColors.onAccentContainer,
+                      constraints: const BoxConstraints(
+                        minWidth: 48,
+                        minHeight: 48,
+                      ),
                       style: IconButton.styleFrom(
                         backgroundColor: AppColors.accentContainer,
                       ),

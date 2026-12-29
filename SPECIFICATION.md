@@ -107,6 +107,31 @@ dengan `isActive = false`, bukan dihapus permanen.
   Pesanan yang melebihi sisa menampilkan peringatan, tetapi tetap dapat dijual.
 - Perubahan stok tidak mengubah atau menghapus transaksi maupun riwayat lama.
 
+### Cadangan Data
+
+- Ekspor menu, transaksi, item transaksi, stok harian, dan nama usaha ke satu
+  file JSON terversi yang memiliki checksum dan dapat dibagikan.
+- Impor menerima hanya format/versi yang didukung dan memvalidasi checksum,
+  struktur, nilai, serta relasi sebelum menulis data.
+- Impor ditolak jika database lokal sudah memiliki transaksi.
+- Seluruh data cadangan, termasuk nama usaha, diterapkan dalam satu transaksi
+  Drift; kegagalan validasi atau penyimpanan tidak boleh meninggalkan data
+  parsial.
+- Produk yang hanya ada di database tujuan dinonaktifkan, bukan dihapus.
+- Nama usaha lama dari SharedPreferences dimigrasikan ke Drift tanpa menghapus
+  nilai preferensi yang ada.
+
+## Rilis Android
+
+- Versi aplikasi: `1.1.0+3`.
+- Flavor `transisi`: application ID `com.example.aplikasi_dagang`, label
+  **Dagangin Lama**, dan APK release ditandatangani kunci debug agar dapat
+  memperbarui instalasi v1.0.0.
+- Flavor `resmi`: application ID `com.hurrnn.dagangin`, label **Dagangin**, dan
+  APK release ditandatangani kunci rilis dari `android/key.properties`.
+- Migrasi Drift harus mempertahankan data dari schema versi 1 pada tag
+  `v1.0.0`.
+
 ## Format
 
 - Gunakan `intl` untuk format Rupiah Indonesia, misalnya `Rp 3.500`.

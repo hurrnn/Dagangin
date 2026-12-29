@@ -8,7 +8,7 @@ Dokumen ini wajib dibaca dan diikuti sebelum menambah atau mengubah kode.
 - Struktur utama:
   - `lib/core/` untuk utilitas, tema, konstanta, dan layanan bersama.
   - `lib/features/` untuk fitur mandiri.
-  - Fitur saat ini: `pos`, `recap`, dan `menu`.
+  - Fitur saat ini: `pos`, `recap`, `menu`, `stock`, dan `backup`.
 - Jangan meletakkan logika fitur khusus pada `lib/core/`.
 - Pecah fitur menjadi `data/`, `domain/`, `presentation/`, atau folder yang lebih
   spesifik bila diperlukan. Gunakan nama folder yang jelas dan konsisten.

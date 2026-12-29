@@ -2,6 +2,7 @@ import 'package:flutter/material.dart' hide MenuController;
 
 import '../../../core/database/database.dart';
 import '../../../core/utils/store_settings_controller.dart';
+import '../../backup/pages/backup_page.dart';
 import '../controllers/menu_controller.dart';
 import '../domain/menu_page_state.dart';
 import '../widgets/menu_form_sheet.dart';
@@ -60,6 +61,26 @@ class _MenuPageState extends State<MenuPage> {
     await showStoreNameSheet(context, widget.storeSettings);
   }
 
+  void _openBackupPage() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => BackupPage(
+          database: widget.database,
+          storeSettings: widget.storeSettings,
+        ),
+      ),
+    );
+  }
+
+  Widget _backupButton() => Align(
+    alignment: Alignment.centerLeft,
+    child: OutlinedButton.icon(
+      onPressed: _openBackupPage,
+      icon: const Icon(Icons.backup_outlined),
+      label: const Text('Cadangan Data'),
+    ),
+  );
+
   Future<void> _showErrorDialog(String message) async {
     await showDialog<void>(
       context: context,
@@ -99,6 +120,10 @@ class _MenuPageState extends State<MenuPage> {
                       onEdit: _openStoreNameSheet,
                     ),
                   ),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                    child: _backupButton(),
+                  ),
                   Expanded(child: MenuEmptyView(onAdd: () => _openForm())),
                 ],
               );
@@ -114,6 +139,8 @@ class _MenuPageState extends State<MenuPage> {
                           controller: widget.storeSettings,
                           onEdit: _openStoreNameSheet,
                         ),
+                        const SizedBox(height: 8),
+                        _backupButton(),
                         const SizedBox(height: 16),
                         MenuHeader(state: state),
                       ],

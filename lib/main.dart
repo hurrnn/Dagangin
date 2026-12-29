@@ -12,7 +12,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('id_ID');
   final database = AppDatabase();
-  final storeSettings = StoreSettingsController();
+  final storeSettings = StoreSettingsController(database: database);
   await storeSettings.load();
   runApp(MainApp(database: database, storeSettings: storeSettings));
 }

@@ -4,6 +4,7 @@ import 'package:intl/intl.dart';
 import '../../../core/constants/app_constants.dart';
 import '../../../core/database/database.dart';
 import '../../../core/utils/store_settings_controller.dart';
+import '../../stock/pages/stock_page.dart';
 import '../controllers/pos_controller.dart';
 import '../widgets/cart_bottom_bar.dart';
 import '../widgets/payment_sheet.dart';
@@ -46,32 +47,61 @@ class _PosPageState extends State<PosPage> {
 
   void _onControllerChanged() {
     final message = _controller.syncMessage;
-    if (message == null) return;
-    _controller.clearSyncMessage();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (!mounted) return;
-      showDialog<void>(
-        context: context,
-        builder: (context) => AlertDialog(
-          title: const Text('Keranjang diperbarui'),
-          content: Text(message),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(context),
-              child: const Text('OK'),
-            ),
-          ],
-        ),
-      );
-    });
+    if (message != null) {
+      _controller.clearSyncMessage();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        showDialog<void>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: const Text('Stok atau keranjang diperbarui'),
+            content: Text(message),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('OK'),
+              ),
+            ],
+          ),
+        );
+      });
+    }
+    final warning = _controller.takeStockWarning();
+    if (warning != null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        showDialog<void>(
+          context: context,
+          builder: (context) => AlertDialog(
+            title: const Text('Pesanan melebihi sisa stok'),
+            content: Text(warning),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Tetap lanjut'),
+              ),
+            ],
+          ),
+        );
+      });
+    }
   }
 
   void _openPaymentSheet() {
     showPaymentSheet(context, _controller);
   }
 
+  void _openStockPage() {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => StockPage(database: widget.database),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final textScale = MediaQuery.textScalerOf(context).scale(1);
     return ListenableBuilder(
       listenable: _controller,
       builder: (context, _) => Scaffold(
@@ -91,7 +121,8 @@ class _PosPageState extends State<PosPage> {
                     slivers: [
                       SliverAppBar(
                         pinned: true,
-                        toolbarHeight: 72,
+                        toolbarHeight:
+                            72 + ((textScale - 1).clamp(0.0, 1.5) * 48),
                         backgroundColor: AppColors.surfaceCard,
                         title: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -109,6 +140,8 @@ class _PosPageState extends State<PosPage> {
                             ),
                             Text(
                               _dateLabel,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                               style: Theme.of(context).textTheme.bodyMedium,
                             ),
                           ],
@@ -125,6 +158,11 @@ class _PosPageState extends State<PosPage> {
                               borderRadius: BorderRadius.circular(999),
                             ),
                             child: const Text('Buka'),
+                          ),
+                          IconButton(
+                            onPressed: _openStockPage,
+                            tooltip: 'Stok Hari Ini',
+                            icon: const Icon(Icons.inventory_2_outlined),
                           ),
                         ],
                       ),

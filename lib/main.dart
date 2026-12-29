@@ -50,7 +50,9 @@ class _MainAppState extends State<MainApp> {
         debugShowCheckedModeBanner: false,
         theme: _buildTheme(),
         home: Scaffold(
-          body: IndexedStack(index: _selectedIndex, children: pages),
+          body: SafeArea(
+            child: IndexedStack(index: _selectedIndex, children: pages),
+          ),
           bottomNavigationBar: NavigationBar(
             selectedIndex: _selectedIndex,
             onDestinationSelected: (index) =>

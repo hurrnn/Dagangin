@@ -6,14 +6,21 @@ import '../../../core/database/database.dart';
 import 'pos_cart_line.dart';
 import 'pos_cart_synchronizer.dart';
 import 'pos_payment_state.dart';
+import 'pos_stock_tracker.dart';
 
 class PosController extends ChangeNotifier {
   PosController(this._database) {
+    _stockTracker = PosStockTracker(
+      _database,
+      onChanged: notifyListeners,
+      onError: (error) => _syncMessage = 'Stok gagal dimuat: $error',
+    );
     _productSubscription = _database.watchAllProducts().listen(_syncCart);
   }
 
   final AppDatabase _database;
   final Map<int, PosCartLine> _cart = {};
+  late final PosStockTracker _stockTracker;
   StreamSubscription<List<Product>>? _productSubscription;
   final PosPaymentState _payment = PosPaymentState();
 
@@ -51,6 +58,8 @@ class PosController extends ChangeNotifier {
   bool get canSave => cartItems.isNotEmpty && isPaymentEnough && !_isSaving;
 
   int quantityFor(int productId) => _cart[productId]?.quantity ?? 0;
+  int? remainingStockFor(int id) => _stockTracker.remainingFor(id);
+  String? takeStockWarning() => _stockTracker.takeWarning();
 
   void addProduct(Product product) {
     if (!product.isActive) {
@@ -59,10 +68,10 @@ class PosController extends ChangeNotifier {
       return;
     }
     final existing = _cart[product.id];
-    _cart[product.id] = PosCartLine(
-      product: product,
-      quantity: (existing?.quantity ?? 0) + 1,
-    );
+    final currentQuantity = existing?.quantity ?? 0;
+    final nextQuantity = currentQuantity + 1;
+    _stockTracker.checkQuantity(product, currentQuantity, nextQuantity);
+    _cart[product.id] = PosCartLine(product: product, quantity: nextQuantity);
     notifyListeners();
   }
 
@@ -185,6 +194,7 @@ class PosController extends ChangeNotifier {
   @override
   void dispose() {
     unawaited(_productSubscription?.cancel());
+    _stockTracker.dispose();
     super.dispose();
   }
 }

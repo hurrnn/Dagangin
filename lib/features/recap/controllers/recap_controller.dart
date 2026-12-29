@@ -1,6 +1,9 @@
 import 'dart:async';
 
 import '../../../core/database/database.dart';
+import '../data/recap_queries.dart';
+import '../domain/recap_models.dart';
+import '../domain/recap_period.dart';
 import '../domain/recap_snapshot.dart';
 
 typedef RecapTimerFactory =
@@ -13,7 +16,8 @@ class RecapController {
     RecapTimerFactory? scheduleTimer,
   }) : _now = now ?? DateTime.now,
        _scheduleTimer = scheduleTimer ?? _createTimer {
-    _day = _normalizeDay(_now());
+    _anchor = _normalizeDay(_now());
+    _lastToday = _anchor;
     _subscribe();
     _scheduleMidnight();
   }
@@ -24,35 +28,62 @@ class RecapController {
   final StreamController<RecapSnapshot> _controller =
       StreamController<RecapSnapshot>.broadcast();
 
-  late DateTime _day;
+  late DateTime _anchor;
+  late DateTime _lastToday;
+  RecapPeriod _period = RecapPeriod.daily;
   Timer? _midnightTimer;
   int _generation = 0;
-  StreamSubscription<DailyRecap>? _summarySubscription;
+  StreamSubscription<RecapSummary>? _summarySubscription;
   StreamSubscription<List<TopVariant>>? _variantsSubscription;
   StreamSubscription<List<RecapTransaction>>? _historySubscription;
-  DailyRecap? _summary;
+  StreamSubscription<List<RecapDayRevenue>>? _revenueSubscription;
+  RecapSummary? _summary;
   List<TopVariant>? _variants;
   List<RecapTransaction>? _history;
+  List<RecapDayRevenue>? _dailyRevenue;
 
   Stream<RecapSnapshot> get stream => _controller.stream;
+  RecapPeriod get period => _period;
+  RecapPeriodRange get range => RecapPeriodRange.forPeriod(_period, _anchor);
+  bool get canGoNext => range.canMoveForward(_period, _now());
+
+  void selectPeriod(RecapPeriod period) {
+    if (_period == period) return;
+    _period = period;
+    _restart(_anchor);
+  }
+
+  void previous() => _restart(range.move(_period, -1).start);
+
+  void next() {
+    if (canGoNext) _restart(range.move(_period, 1).start);
+  }
 
   void _subscribe() {
     final generation = ++_generation;
     _summary = null;
     _variants = null;
     _history = null;
+    _dailyRevenue = null;
+    final selectedRange = range;
     _summarySubscription = _database
-        .watchDailyRecap(now: _day)
+        .watchRecapSummary(selectedRange)
         .listen((value) => _onSummary(value, generation), onError: _onError);
     _variantsSubscription = _database
-        .watchTopVariants(now: _day)
+        .watchTopVariants(selectedRange)
         .listen((value) => _onVariants(value, generation), onError: _onError);
     _historySubscription = _database
-        .watchRecentTransactions(now: _day)
+        .watchPeriodTransactions(selectedRange)
         .listen((value) => _onHistory(value, generation), onError: _onError);
+    _revenueSubscription = _database
+        .watchDailyRevenue(selectedRange)
+        .listen(
+          (value) => _onDailyRevenue(value, generation),
+          onError: _onError,
+        );
   }
 
-  void _onSummary(DailyRecap value, int generation) {
+  void _onSummary(RecapSummary value, int generation) {
     if (generation != _generation) return;
     _summary = value;
     _emitWhenReady();
@@ -70,18 +101,33 @@ class RecapController {
     _emitWhenReady();
   }
 
+  void _onDailyRevenue(List<RecapDayRevenue> value, int generation) {
+    if (generation != _generation) return;
+    _dailyRevenue = value;
+    _emitWhenReady();
+  }
+
   void _emitWhenReady() {
     final summary = _summary;
     final variants = _variants;
     final history = _history;
-    if (summary == null || variants == null || history == null) return;
+    final dailyRevenue = _dailyRevenue;
+    if (summary == null ||
+        variants == null ||
+        history == null ||
+        dailyRevenue == null) {
+      return;
+    }
     if (_controller.isClosed) return;
     _controller.add(
       RecapSnapshot(
-        day: _day,
+        period: _period,
+        range: range,
         summary: summary,
         variants: variants,
         transactions: history,
+        dailyRevenue: dailyRevenue,
+        canGoNext: canGoNext,
       ),
     );
   }
@@ -96,15 +142,19 @@ class RecapController {
     final now = _now();
     final nextDay = DateTime(now.year, now.month, now.day + 1);
     _midnightTimer = _scheduleTimer(nextDay.difference(now), () {
-      _restart(_normalizeDay(_now()));
+      final today = _normalizeDay(_now());
+      final wasCurrentPeriod =
+          range.start == RecapPeriodRange.forPeriod(_period, _lastToday).start;
+      _lastToday = today;
+      _restart(wasCurrentPeriod ? today : _anchor);
     });
   }
 
-  void _restart(DateTime day) {
+  void _restart(DateTime anchor) {
     _generation++;
     _cancelSubscriptions();
     _midnightTimer?.cancel();
-    _day = day;
+    _anchor = _normalizeDay(anchor);
     _subscribe();
     _scheduleMidnight();
   }
@@ -113,6 +163,7 @@ class RecapController {
     unawaited(_summarySubscription?.cancel());
     unawaited(_variantsSubscription?.cancel());
     unawaited(_historySubscription?.cancel());
+    unawaited(_revenueSubscription?.cancel());
   }
 
   void dispose() {

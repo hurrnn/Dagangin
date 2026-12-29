@@ -39,3 +39,15 @@ class TransactionItems extends Table {
 
   IntColumn get subtotal => integer()();
 }
+
+@DataClassName('DailyStockEntry')
+class DailyStockEntries extends Table {
+  IntColumn get productId => integer().references(Products, #id)();
+
+  TextColumn get stockDate => text()();
+
+  IntColumn get quantityMade => integer()();
+
+  @override
+  Set<Column> get primaryKey => {productId, stockDate};
+}

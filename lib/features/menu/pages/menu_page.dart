@@ -77,74 +77,79 @@ class _MenuPageState extends State<MenuPage> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    body: ListenableBuilder(
-      listenable: _controller,
-      builder: (context, _) => StreamBuilder<MenuPageState>(
-        stream: _stateStream,
-        builder: (context, snapshot) {
-          if (snapshot.hasError) return MenuErrorView(onRetry: _retry);
-          if (!snapshot.hasData) return const MenuLoadingView();
-          final state = snapshot.data!;
-          if (state.products.isEmpty) {
-            return Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-                  child: StoreNameCard(
-                    controller: widget.storeSettings,
-                    onEdit: _openStoreNameSheet,
+  Widget build(BuildContext context) {
+    final scale = MediaQuery.textScalerOf(context).scale(1);
+    final bottomListPadding = 96 + ((scale - 1).clamp(0.0, 1.0) * 48);
+    return Scaffold(
+      body: ListenableBuilder(
+        listenable: _controller,
+        builder: (context, _) => StreamBuilder<MenuPageState>(
+          stream: _stateStream,
+          builder: (context, snapshot) {
+            if (snapshot.hasError) return MenuErrorView(onRetry: _retry);
+            if (!snapshot.hasData) return const MenuLoadingView();
+            final state = snapshot.data!;
+            if (state.products.isEmpty) {
+              return Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+                    child: StoreNameCard(
+                      controller: widget.storeSettings,
+                      onEdit: _openStoreNameSheet,
+                    ),
+                  ),
+                  Expanded(child: MenuEmptyView(onAdd: () => _openForm())),
+                ],
+              );
+            }
+            return CustomScrollView(
+              slivers: [
+                SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+                  sliver: SliverToBoxAdapter(
+                    child: Column(
+                      children: [
+                        StoreNameCard(
+                          controller: widget.storeSettings,
+                          onEdit: _openStoreNameSheet,
+                        ),
+                        const SizedBox(height: 16),
+                        MenuHeader(state: state),
+                      ],
+                    ),
                   ),
                 ),
-                Expanded(child: MenuEmptyView(onAdd: () => _openForm())),
+                SliverPadding(
+                  padding: EdgeInsets.fromLTRB(16, 0, 16, bottomListPadding),
+                  sliver: SliverList(
+                    delegate: SliverChildBuilderDelegate(
+                      (context, index) => Padding(
+                        padding: const EdgeInsets.only(bottom: 8),
+                        child: MenuItemCard(
+                          product: state.products[index],
+                          isSaving: _controller.isProductSaving(
+                            state.products[index].id,
+                          ),
+                          onEdit: () =>
+                              _openForm(product: state.products[index]),
+                          onToggle: (_) => _toggle(state.products[index]),
+                        ),
+                      ),
+                      childCount: state.products.length,
+                    ),
+                  ),
+                ),
               ],
             );
-          }
-          return CustomScrollView(
-            slivers: [
-              SliverPadding(
-                padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
-                sliver: SliverToBoxAdapter(
-                  child: Column(
-                    children: [
-                      StoreNameCard(
-                        controller: widget.storeSettings,
-                        onEdit: _openStoreNameSheet,
-                      ),
-                      const SizedBox(height: 16),
-                      MenuHeader(state: state),
-                    ],
-                  ),
-                ),
-              ),
-              SliverPadding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 96),
-                sliver: SliverList(
-                  delegate: SliverChildBuilderDelegate(
-                    (context, index) => Padding(
-                      padding: const EdgeInsets.only(bottom: 8),
-                      child: MenuItemCard(
-                        product: state.products[index],
-                        isSaving: _controller.isProductSaving(
-                          state.products[index].id,
-                        ),
-                        onEdit: () => _openForm(product: state.products[index]),
-                        onToggle: (_) => _toggle(state.products[index]),
-                      ),
-                    ),
-                    childCount: state.products.length,
-                  ),
-                ),
-              ),
-            ],
-          );
-        },
+          },
+        ),
       ),
-    ),
-    floatingActionButton: FloatingActionButton.extended(
-      onPressed: () => _openForm(),
-      icon: const Icon(Icons.add),
-      label: const Text('Tambah'),
-    ),
-  );
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => _openForm(),
+        icon: const Icon(Icons.add),
+        label: const Text('Tambah'),
+      ),
+    );
+  }
 }

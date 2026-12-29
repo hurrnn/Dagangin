@@ -68,11 +68,18 @@ dengan `isActive = false`, bukan dihapus permanen.
 - Menampilkan pilihan Tunai/QRIS, uang diterima, kembalian, dan tombol
   simpan.
 
-### Rekap Harian
+### Rekap
 
-- Menampilkan omzet hari ini, jumlah pcs terjual, dan jumlah transaksi.
-- Memisahkan omzet serta jumlah transaksi Tunai dan QRIS.
-- Menampilkan varian terlaris dan riwayat transaksi hari ini.
+- Pilihan periode: Harian, Mingguan (Senin-Minggu), dan Bulanan.
+- Tombol sebelumnya/berikutnya berpindah satu hari, minggu, atau bulan; periode
+  mendatang tidak dapat dipilih.
+- Menampilkan total omzet, pcs terjual, jumlah transaksi, omzet Tunai dan QRIS,
+  varian terlaris, serta riwayat transaksi pada periode terpilih.
+- Periode Mingguan dan Bulanan juga menampilkan omzet tiap hari dengan daftar
+  dan bar sederhana.
+- Transaksi yang dibatalkan tidak masuk hitungan rekap.
+- Mengubah periode hanya membaca data dan tidak mengubah atau menghapus
+  transaksi lama.
 - Riwayat transaksi dapat dibuka untuk melihat detail lengkap.
 - Transaksi dapat dibatalkan setelah konfirmasi; item dan record transaksi
   dihapus bersama dalam satu transaksi database.
@@ -83,6 +90,22 @@ dengan `isActive = false`, bukan dihapus permanen.
 - Mendukung tambah dan edit varian.
 - Mendukung mengaktifkan atau menonaktifkan varian.
 - Produk nonaktif tidak muncul pada kasir tetapi tetap tersimpan.
+
+### Stok Harian
+
+- Halaman **Stok Hari Ini** dibuka dari tombol pada header Kasir.
+- Jumlah risol dibuat dicatat dan dapat dikoreksi untuk setiap varian dan
+  tanggal lokal.
+- Entri stok tiap tanggal tersimpan sebagai riwayat; hari baru tidak memakai
+  jumlah produksi dari hari sebelumnya.
+- Sisa varian yang stoknya dicatat adalah jumlah dibuat dikurangi jumlah
+  terjual pada tanggal yang sama. Transaksi yang dibatalkan tidak dihitung.
+- Ringkasan total dibuat, terjual, dan sisa hanya menjumlahkan varian yang
+  stoknya sudah dicatat. Varian yang belum dicatat tetap dapat dijual seperti
+  biasa dan tidak mengurangi total stok tercatat.
+- Kartu varian di Kasir menampilkan sisa atau **Habis** bila sisanya nol.
+  Pesanan yang melebihi sisa menampilkan peringatan, tetapi tetap dapat dijual.
+- Perubahan stok tidak mengubah atau menghapus transaksi maupun riwayat lama.
 
 ## Format
 

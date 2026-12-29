@@ -47,13 +47,12 @@ class _RecapPageState extends State<RecapPage> {
       builder: (context, snapshot) {
         if (snapshot.hasError) return const RecapErrorView();
         if (!snapshot.hasData) return const RecapLoadingView();
-        final recap = snapshot.data!;
-        if (recap.summary.transactionCount == 0) {
-          return RecapEmptyView(day: recap.day);
-        }
         return RecapContent(
-          snapshot: recap,
+          snapshot: snapshot.data!,
           onTransactionTap: _openTransaction,
+          onPeriodChanged: _controller.selectPeriod,
+          onPrevious: _controller.previous,
+          onNext: _controller.next,
         );
       },
     ),

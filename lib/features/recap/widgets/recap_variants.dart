@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_constants.dart';
-import '../../../core/database/database.dart';
+import '../domain/recap_models.dart';
 
 class RecapVariants extends StatelessWidget {
   const RecapVariants({required this.variants, super.key});
@@ -25,12 +25,21 @@ class RecapVariants extends StatelessWidget {
         ),
         child: Column(
           children: [
-            for (var index = 0; index < variants.length; index++)
-              _VariantRow(
-                rank: index + 1,
-                variant: variants[index],
-                showDivider: index < variants.length - 1,
-              ),
+            if (variants.isEmpty)
+              const Padding(
+                padding: EdgeInsets.all(16),
+                child: Text(
+                  'Belum ada varian terjual',
+                  style: TextStyle(color: AppColors.onSurfaceVariant),
+                ),
+              )
+            else
+              for (var index = 0; index < variants.length; index++)
+                _VariantRow(
+                  rank: index + 1,
+                  variant: variants[index],
+                  showDivider: index < variants.length - 1,
+                ),
           ],
         ),
       ),

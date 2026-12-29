@@ -1,5 +1,6 @@
 import 'package:aplikasi_dagang/core/database/database.dart';
 import 'package:aplikasi_dagang/features/pos/controllers/pos_controller.dart';
+import 'package:aplikasi_dagang/features/stock/data/stock_repository.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -35,6 +36,26 @@ void main() {
     controller.addProduct(product);
     controller.clearCart();
     expect(controller.cartItems, isEmpty);
+  });
+
+  test('warns when a tracked stock is exceeded but keeps the order', () async {
+    final product = await database.watchActiveProducts().first.then(
+      (items) => items.first,
+    );
+    await StockRepository(
+      database,
+    ).saveQuantityMade(productId: product.id, day: DateTime.now(), quantity: 2);
+    await pumpEventQueue();
+
+    controller.addProduct(product);
+    controller.addProduct(product);
+    expect(controller.takeStockWarning(), isNull);
+    controller.addProduct(product);
+
+    expect(controller.takeStockWarning(), contains('melebihi sisa stok 2 pcs'));
+    expect(controller.quantityFor(product.id), 3);
+    expect(controller.totalItems, 3);
+    expect(controller.takeStockWarning(), isNull);
   });
 
   test('cash change updates in real time', () async {

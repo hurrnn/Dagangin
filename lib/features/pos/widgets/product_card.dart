@@ -19,6 +19,13 @@ class ProductCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final quantity = controller.quantityFor(product.id);
     final selected = quantity > 0;
+    final remaining = controller.remainingStockFor(product.id);
+    final stockLabel = remaining == null
+        ? null
+        : remaining == 0
+        ? 'Habis'
+        : 'Sisa $remaining';
+    final textScale = MediaQuery.textScalerOf(context).scale(1);
     return InkWell(
       onTap: () => controller.addProduct(product),
       borderRadius: BorderRadius.circular(16),
@@ -43,8 +50,8 @@ class ProductCard extends StatelessWidget {
                   child: Text(
                     product.name,
                     style: Theme.of(context).textTheme.titleMedium,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
+                    maxLines: textScale > 1.3 ? 3 : 2,
+                    overflow: textScale > 1.3 ? null : TextOverflow.ellipsis,
                   ),
                 ),
                 if (selected)
@@ -68,8 +75,8 @@ class ProductCard extends StatelessWidget {
             ),
             const Spacer(),
             const SizedBox(height: 8),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 Text(
                   formatRupiah(product.price),
@@ -77,14 +84,26 @@ class ProductCard extends StatelessWidget {
                     color: AppColors.onSurfaceVariant,
                   ),
                 ),
+                if (stockLabel != null)
+                  Text(
+                    stockLabel,
+                    style: TextStyle(
+                      color: remaining! < 0
+                          ? AppColors.error
+                          : AppColors.onSurfaceVariant,
+                    ),
+                  ),
                 if (selected)
-                  IconButton(
-                    onPressed: () => controller.removeProduct(product.id),
-                    tooltip: 'Kurangi ${product.name}',
-                    icon: const Icon(Icons.remove),
-                    color: AppColors.onAccentContainer,
-                    style: IconButton.styleFrom(
-                      backgroundColor: AppColors.accentContainer,
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: IconButton(
+                      onPressed: () => controller.removeProduct(product.id),
+                      tooltip: 'Kurangi ${product.name}',
+                      icon: const Icon(Icons.remove),
+                      color: AppColors.onAccentContainer,
+                      style: IconButton.styleFrom(
+                        backgroundColor: AppColors.accentContainer,
+                      ),
                     ),
                   ),
               ],

@@ -18,6 +18,12 @@ class ProductSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final screenWidth = MediaQuery.sizeOf(context).width;
+    final textScale = MediaQuery.textScalerOf(context).scale(1);
+    final cardHeight =
+        164.0 +
+        (screenWidth < 360 ? 16 : 0) +
+        ((textScale - 1).clamp(0.0, 1.5) * 80);
     final grouped = <int, List<Product>>{};
     for (final product in products) {
       grouped.putIfAbsent(product.price, () => []).add(product);
@@ -49,11 +55,11 @@ class ProductSection extends StatelessWidget {
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 2,
               mainAxisSpacing: 12,
               crossAxisSpacing: 12,
-              mainAxisExtent: 140,
+              mainAxisExtent: cardHeight,
             ),
             itemCount: grouped[price]!.length,
             itemBuilder: (context, index) => ProductCard(

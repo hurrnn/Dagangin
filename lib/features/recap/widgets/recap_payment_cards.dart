@@ -1,38 +1,46 @@
 import 'package:flutter/material.dart';
 
 import '../../../core/constants/app_constants.dart';
-import '../../../core/database/database.dart';
 import '../../../core/utils/currency_formatter.dart';
+import '../domain/recap_models.dart';
 
 class RecapPaymentCards extends StatelessWidget {
   const RecapPaymentCards({required this.summary, super.key});
 
-  final DailyRecap summary;
+  final RecapSummary summary;
 
   @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      Expanded(
-        child: _PaymentCard(
-          label: 'Tunai',
-          amount: summary.cashAmount,
-          count: summary.cashCount,
-          icon: Icons.payments_outlined,
-          color: AppColors.success,
-        ),
-      ),
-      const SizedBox(width: 12),
-      Expanded(
-        child: _PaymentCard(
-          label: 'QRIS',
-          amount: summary.qrisAmount,
-          count: summary.qrisCount,
-          icon: Icons.qr_code_2,
-          color: AppColors.primary,
-        ),
-      ),
-    ],
-  );
+  Widget build(BuildContext context) {
+    final cash = _PaymentCard(
+      label: 'Tunai',
+      amount: summary.cashAmount,
+      count: summary.cashCount,
+      icon: Icons.payments_outlined,
+      color: AppColors.success,
+    );
+    final qris = _PaymentCard(
+      label: 'QRIS',
+      amount: summary.qrisAmount,
+      count: summary.qrisCount,
+      icon: Icons.qr_code_2,
+      color: AppColors.primary,
+    );
+    final compact =
+        MediaQuery.sizeOf(context).width < 360 ||
+        MediaQuery.textScalerOf(context).scale(1) > 1.25;
+    return compact
+        ? Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [cash, const SizedBox(height: 12), qris],
+          )
+        : Row(
+            children: [
+              Expanded(child: cash),
+              const SizedBox(width: 12),
+              Expanded(child: qris),
+            ],
+          );
+  }
 }
 
 class _PaymentCard extends StatelessWidget {

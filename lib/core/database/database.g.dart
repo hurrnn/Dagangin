@@ -1082,6 +1082,283 @@ class TransactionItemsCompanion extends UpdateCompanion<TransactionItemRecord> {
   }
 }
 
+class $DailyStockEntriesTable extends DailyStockEntries
+    with TableInfo<$DailyStockEntriesTable, DailyStockEntry> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $DailyStockEntriesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _productIdMeta = const VerificationMeta(
+    'productId',
+  );
+  @override
+  late final GeneratedColumn<int> productId = GeneratedColumn<int>(
+    'product_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES products (id)',
+    ),
+  );
+  static const VerificationMeta _stockDateMeta = const VerificationMeta(
+    'stockDate',
+  );
+  @override
+  late final GeneratedColumn<String> stockDate = GeneratedColumn<String>(
+    'stock_date',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _quantityMadeMeta = const VerificationMeta(
+    'quantityMade',
+  );
+  @override
+  late final GeneratedColumn<int> quantityMade = GeneratedColumn<int>(
+    'quantity_made',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [productId, stockDate, quantityMade];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'daily_stock_entries';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<DailyStockEntry> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('product_id')) {
+      context.handle(
+        _productIdMeta,
+        productId.isAcceptableOrUnknown(data['product_id']!, _productIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_productIdMeta);
+    }
+    if (data.containsKey('stock_date')) {
+      context.handle(
+        _stockDateMeta,
+        stockDate.isAcceptableOrUnknown(data['stock_date']!, _stockDateMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_stockDateMeta);
+    }
+    if (data.containsKey('quantity_made')) {
+      context.handle(
+        _quantityMadeMeta,
+        quantityMade.isAcceptableOrUnknown(
+          data['quantity_made']!,
+          _quantityMadeMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_quantityMadeMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {productId, stockDate};
+  @override
+  DailyStockEntry map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return DailyStockEntry(
+      productId: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}product_id'],
+      )!,
+      stockDate: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}stock_date'],
+      )!,
+      quantityMade: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}quantity_made'],
+      )!,
+    );
+  }
+
+  @override
+  $DailyStockEntriesTable createAlias(String alias) {
+    return $DailyStockEntriesTable(attachedDatabase, alias);
+  }
+}
+
+class DailyStockEntry extends DataClass implements Insertable<DailyStockEntry> {
+  final int productId;
+  final String stockDate;
+  final int quantityMade;
+  const DailyStockEntry({
+    required this.productId,
+    required this.stockDate,
+    required this.quantityMade,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['product_id'] = Variable<int>(productId);
+    map['stock_date'] = Variable<String>(stockDate);
+    map['quantity_made'] = Variable<int>(quantityMade);
+    return map;
+  }
+
+  DailyStockEntriesCompanion toCompanion(bool nullToAbsent) {
+    return DailyStockEntriesCompanion(
+      productId: Value(productId),
+      stockDate: Value(stockDate),
+      quantityMade: Value(quantityMade),
+    );
+  }
+
+  factory DailyStockEntry.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return DailyStockEntry(
+      productId: serializer.fromJson<int>(json['productId']),
+      stockDate: serializer.fromJson<String>(json['stockDate']),
+      quantityMade: serializer.fromJson<int>(json['quantityMade']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'productId': serializer.toJson<int>(productId),
+      'stockDate': serializer.toJson<String>(stockDate),
+      'quantityMade': serializer.toJson<int>(quantityMade),
+    };
+  }
+
+  DailyStockEntry copyWith({
+    int? productId,
+    String? stockDate,
+    int? quantityMade,
+  }) => DailyStockEntry(
+    productId: productId ?? this.productId,
+    stockDate: stockDate ?? this.stockDate,
+    quantityMade: quantityMade ?? this.quantityMade,
+  );
+  DailyStockEntry copyWithCompanion(DailyStockEntriesCompanion data) {
+    return DailyStockEntry(
+      productId: data.productId.present ? data.productId.value : this.productId,
+      stockDate: data.stockDate.present ? data.stockDate.value : this.stockDate,
+      quantityMade: data.quantityMade.present
+          ? data.quantityMade.value
+          : this.quantityMade,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DailyStockEntry(')
+          ..write('productId: $productId, ')
+          ..write('stockDate: $stockDate, ')
+          ..write('quantityMade: $quantityMade')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(productId, stockDate, quantityMade);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is DailyStockEntry &&
+          other.productId == this.productId &&
+          other.stockDate == this.stockDate &&
+          other.quantityMade == this.quantityMade);
+}
+
+class DailyStockEntriesCompanion extends UpdateCompanion<DailyStockEntry> {
+  final Value<int> productId;
+  final Value<String> stockDate;
+  final Value<int> quantityMade;
+  final Value<int> rowid;
+  const DailyStockEntriesCompanion({
+    this.productId = const Value.absent(),
+    this.stockDate = const Value.absent(),
+    this.quantityMade = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  DailyStockEntriesCompanion.insert({
+    required int productId,
+    required String stockDate,
+    required int quantityMade,
+    this.rowid = const Value.absent(),
+  }) : productId = Value(productId),
+       stockDate = Value(stockDate),
+       quantityMade = Value(quantityMade);
+  static Insertable<DailyStockEntry> custom({
+    Expression<int>? productId,
+    Expression<String>? stockDate,
+    Expression<int>? quantityMade,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (productId != null) 'product_id': productId,
+      if (stockDate != null) 'stock_date': stockDate,
+      if (quantityMade != null) 'quantity_made': quantityMade,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  DailyStockEntriesCompanion copyWith({
+    Value<int>? productId,
+    Value<String>? stockDate,
+    Value<int>? quantityMade,
+    Value<int>? rowid,
+  }) {
+    return DailyStockEntriesCompanion(
+      productId: productId ?? this.productId,
+      stockDate: stockDate ?? this.stockDate,
+      quantityMade: quantityMade ?? this.quantityMade,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (productId.present) {
+      map['product_id'] = Variable<int>(productId.value);
+    }
+    if (stockDate.present) {
+      map['stock_date'] = Variable<String>(stockDate.value);
+    }
+    if (quantityMade.present) {
+      map['quantity_made'] = Variable<int>(quantityMade.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('DailyStockEntriesCompanion(')
+          ..write('productId: $productId, ')
+          ..write('stockDate: $stockDate, ')
+          ..write('quantityMade: $quantityMade, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -1090,6 +1367,8 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $TransactionItemsTable transactionItems = $TransactionItemsTable(
     this,
   );
+  late final $DailyStockEntriesTable dailyStockEntries =
+      $DailyStockEntriesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -1098,6 +1377,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     products,
     transactions,
     transactionItems,
+    dailyStockEntries,
   ];
   @override
   StreamQueryUpdateRules get streamUpdateRules => const StreamQueryUpdateRules([
@@ -1152,6 +1432,27 @@ final class $$ProductsTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$DailyStockEntriesTable, List<DailyStockEntry>>
+  _dailyStockEntriesRefsTable(_$AppDatabase db) =>
+      MultiTypedResultKey.fromTable(
+        db.dailyStockEntries,
+        aliasName: 'products__id__daily_stock_entries__product_id',
+      );
+
+  $$DailyStockEntriesTableProcessedTableManager get dailyStockEntriesRefs {
+    final manager = $$DailyStockEntriesTableTableManager(
+      $_db,
+      $_db.dailyStockEntries,
+    ).filter((f) => f.productId.id.sqlEquals($_itemColumn<int>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(
+      _dailyStockEntriesRefsTable($_db),
+    );
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$ProductsTableFilterComposer
@@ -1199,6 +1500,31 @@ class $$ProductsTableFilterComposer
           }) => $$TransactionItemsTableFilterComposer(
             $db: $db,
             $table: $db.transactionItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> dailyStockEntriesRefs(
+    Expression<bool> Function($$DailyStockEntriesTableFilterComposer f) f,
+  ) {
+    final $$DailyStockEntriesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.dailyStockEntries,
+      getReferencedColumn: (t) => t.productId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$DailyStockEntriesTableFilterComposer(
+            $db: $db,
+            $table: $db.dailyStockEntries,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -1284,6 +1610,32 @@ class $$ProductsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> dailyStockEntriesRefs<T extends Object>(
+    Expression<T> Function($$DailyStockEntriesTableAnnotationComposer a) f,
+  ) {
+    final $$DailyStockEntriesTableAnnotationComposer composer =
+        $composerBuilder(
+          composer: this,
+          getCurrentColumn: (t) => t.id,
+          referencedTable: $db.dailyStockEntries,
+          getReferencedColumn: (t) => t.productId,
+          builder:
+              (
+                joinBuilder, {
+                $addJoinBuilderToRootComposer,
+                $removeJoinBuilderFromRootComposer,
+              }) => $$DailyStockEntriesTableAnnotationComposer(
+                $db: $db,
+                $table: $db.dailyStockEntries,
+                $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+                joinBuilder: joinBuilder,
+                $removeJoinBuilderFromRootComposer:
+                    $removeJoinBuilderFromRootComposer,
+              ),
+        );
+    return f(composer);
+  }
 }
 
 class $$ProductsTableTableManager
@@ -1299,7 +1651,10 @@ class $$ProductsTableTableManager
           $$ProductsTableUpdateCompanionBuilder,
           (Product, $$ProductsTableReferences),
           Product,
-          PrefetchHooks Function({bool transactionItemsRefs})
+          PrefetchHooks Function({
+            bool transactionItemsRefs,
+            bool dailyStockEntriesRefs,
+          })
         > {
   $$ProductsTableTableManager(_$AppDatabase db, $ProductsTable table)
     : super(
@@ -1344,38 +1699,61 @@ class $$ProductsTableTableManager
                 ),
               )
               .toList(),
-          prefetchHooksCallback: ({transactionItemsRefs = false}) {
-            return PrefetchHooks(
-              db: db,
-              explicitlyWatchedTables: [
-                if (transactionItemsRefs) db.transactionItems,
-              ],
-              addJoins: null,
-              getPrefetchedDataCallback: (items) async {
-                return [
-                  if (transactionItemsRefs)
-                    await $_getPrefetchedDataByColumns<
-                      Product,
-                      $ProductsTable,
-                      TransactionItemRecord,
-                      $TransactionItemsTable
-                    >(
-                      currentTable: table,
-                      referencedTable: $$ProductsTableReferences
-                          ._transactionItemsRefsTable(db),
-                      managerFromTypedResult: (p0) => $$ProductsTableReferences(
-                        db,
-                        table,
-                        p0,
-                      ).transactionItemsRefs,
-                      currentColumn: 'id',
-                      referencedColumn: 'product_id',
-                      typedResults: items,
-                    ),
-                ];
+          prefetchHooksCallback:
+              ({transactionItemsRefs = false, dailyStockEntriesRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (transactionItemsRefs) db.transactionItems,
+                    if (dailyStockEntriesRefs) db.dailyStockEntries,
+                  ],
+                  addJoins: null,
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (transactionItemsRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Product,
+                          $ProductsTable,
+                          TransactionItemRecord,
+                          $TransactionItemsTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProductsTableReferences
+                              ._transactionItemsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProductsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).transactionItemsRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'product_id',
+                          typedResults: items,
+                        ),
+                      if (dailyStockEntriesRefs)
+                        await $_getPrefetchedDataByColumns<
+                          Product,
+                          $ProductsTable,
+                          DailyStockEntry,
+                          $DailyStockEntriesTable
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProductsTableReferences
+                              ._dailyStockEntriesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProductsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).dailyStockEntriesRefs,
+                          currentColumn: 'id',
+                          referencedColumn: 'product_id',
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
               },
-            );
-          },
         ),
       );
 }
@@ -1392,7 +1770,10 @@ typedef $$ProductsTableProcessedTableManager =
       $$ProductsTableUpdateCompanionBuilder,
       (Product, $$ProductsTableReferences),
       Product,
-      PrefetchHooks Function({bool transactionItemsRefs})
+      PrefetchHooks Function({
+        bool transactionItemsRefs,
+        bool dailyStockEntriesRefs,
+      })
     >;
 typedef $$TransactionsTableCreateCompanionBuilder =
     TransactionsCompanion Function({
@@ -2140,6 +2521,303 @@ typedef $$TransactionItemsTableProcessedTableManager =
       TransactionItemRecord,
       PrefetchHooks Function({bool transactionId, bool productId})
     >;
+typedef $$DailyStockEntriesTableCreateCompanionBuilder =
+    DailyStockEntriesCompanion Function({
+      required int productId,
+      required String stockDate,
+      required int quantityMade,
+      Value<int> rowid,
+    });
+typedef $$DailyStockEntriesTableUpdateCompanionBuilder =
+    DailyStockEntriesCompanion Function({
+      Value<int> productId,
+      Value<String> stockDate,
+      Value<int> quantityMade,
+      Value<int> rowid,
+    });
+
+final class $$DailyStockEntriesTableReferences
+    extends
+        BaseReferences<
+          _$AppDatabase,
+          $DailyStockEntriesTable,
+          DailyStockEntry
+        > {
+  $$DailyStockEntriesTableReferences(
+    super.$_db,
+    super.$_table,
+    super.$_typedResult,
+  );
+
+  static $ProductsTable _productIdTable(_$AppDatabase db) =>
+      db.products.createAlias('daily_stock_entries__product_id__products__id');
+
+  $$ProductsTableProcessedTableManager get productId {
+    final $_column = $_itemColumn<int>('product_id')!;
+
+    final manager = $$ProductsTableTableManager(
+      $_db,
+      $_db.products,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_productIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$DailyStockEntriesTableFilterComposer
+    extends Composer<_$AppDatabase, $DailyStockEntriesTable> {
+  $$DailyStockEntriesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get stockDate => $composableBuilder(
+    column: $table.stockDate,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get quantityMade => $composableBuilder(
+    column: $table.quantityMade,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$ProductsTableFilterComposer get productId {
+    final $$ProductsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.productId,
+      referencedTable: $db.products,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductsTableFilterComposer(
+            $db: $db,
+            $table: $db.products,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$DailyStockEntriesTableOrderingComposer
+    extends Composer<_$AppDatabase, $DailyStockEntriesTable> {
+  $$DailyStockEntriesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get stockDate => $composableBuilder(
+    column: $table.stockDate,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get quantityMade => $composableBuilder(
+    column: $table.quantityMade,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$ProductsTableOrderingComposer get productId {
+    final $$ProductsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.productId,
+      referencedTable: $db.products,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductsTableOrderingComposer(
+            $db: $db,
+            $table: $db.products,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$DailyStockEntriesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $DailyStockEntriesTable> {
+  $$DailyStockEntriesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get stockDate =>
+      $composableBuilder(column: $table.stockDate, builder: (column) => column);
+
+  GeneratedColumn<int> get quantityMade => $composableBuilder(
+    column: $table.quantityMade,
+    builder: (column) => column,
+  );
+
+  $$ProductsTableAnnotationComposer get productId {
+    final $$ProductsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.productId,
+      referencedTable: $db.products,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.products,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$DailyStockEntriesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $DailyStockEntriesTable,
+          DailyStockEntry,
+          $$DailyStockEntriesTableFilterComposer,
+          $$DailyStockEntriesTableOrderingComposer,
+          $$DailyStockEntriesTableAnnotationComposer,
+          $$DailyStockEntriesTableCreateCompanionBuilder,
+          $$DailyStockEntriesTableUpdateCompanionBuilder,
+          (DailyStockEntry, $$DailyStockEntriesTableReferences),
+          DailyStockEntry,
+          PrefetchHooks Function({bool productId})
+        > {
+  $$DailyStockEntriesTableTableManager(
+    _$AppDatabase db,
+    $DailyStockEntriesTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$DailyStockEntriesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$DailyStockEntriesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$DailyStockEntriesTableAnnotationComposer(
+                $db: db,
+                $table: table,
+              ),
+          updateCompanionCallback:
+              ({
+                Value<int> productId = const Value.absent(),
+                Value<String> stockDate = const Value.absent(),
+                Value<int> quantityMade = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => DailyStockEntriesCompanion(
+                productId: productId,
+                stockDate: stockDate,
+                quantityMade: quantityMade,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required int productId,
+                required String stockDate,
+                required int quantityMade,
+                Value<int> rowid = const Value.absent(),
+              }) => DailyStockEntriesCompanion.insert(
+                productId: productId,
+                stockDate: stockDate,
+                quantityMade: quantityMade,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$DailyStockEntriesTable, DailyStockEntry>(table),
+                  $$DailyStockEntriesTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({productId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (productId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.productId,
+                                referencedTable:
+                                    $$DailyStockEntriesTableReferences
+                                        ._productIdTable(db),
+                                referencedColumn:
+                                    $$DailyStockEntriesTableReferences
+                                        ._productIdTable(db)
+                                        .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$DailyStockEntriesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $DailyStockEntriesTable,
+      DailyStockEntry,
+      $$DailyStockEntriesTableFilterComposer,
+      $$DailyStockEntriesTableOrderingComposer,
+      $$DailyStockEntriesTableAnnotationComposer,
+      $$DailyStockEntriesTableCreateCompanionBuilder,
+      $$DailyStockEntriesTableUpdateCompanionBuilder,
+      (DailyStockEntry, $$DailyStockEntriesTableReferences),
+      DailyStockEntry,
+      PrefetchHooks Function({bool productId})
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -2150,4 +2828,6 @@ class $AppDatabaseManager {
       $$TransactionsTableTableManager(_db, _db.transactions);
   $$TransactionItemsTableTableManager get transactionItems =>
       $$TransactionItemsTableTableManager(_db, _db.transactionItems);
+  $$DailyStockEntriesTableTableManager get dailyStockEntries =>
+      $$DailyStockEntriesTableTableManager(_db, _db.dailyStockEntries);
 }

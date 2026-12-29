@@ -1,0 +1,98 @@
+import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
+
+import '../../../core/database/database.dart';
+import '../controllers/stock_controller.dart';
+import '../domain/stock_day.dart';
+import '../widgets/stock_summary_card.dart';
+import '../widgets/stock_variant_card.dart';
+
+class StockPage extends StatefulWidget {
+  const StockPage({required this.database, super.key});
+
+  final AppDatabase database;
+
+  @override
+  State<StockPage> createState() => _StockPageState();
+}
+
+class _StockPageState extends State<StockPage> {
+  late final StockController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = StockController(widget.database);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  Future<void> _save(StockDay day, int productId, int quantity) async {
+    try {
+      await _controller.saveQuantityMade(
+        productId: productId,
+        day: day.date,
+        quantity: quantity,
+      );
+    } catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Gagal menyimpan stok: $error')));
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(title: const Text('Stok Hari Ini')),
+    body: SafeArea(
+      child: StreamBuilder<StockDay>(
+        stream: _controller.day,
+        builder: (context, snapshot) {
+          if (snapshot.hasError) {
+            return Center(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Text('Stok gagal dimuat: ${snapshot.error}'),
+              ),
+            );
+          }
+          if (!snapshot.hasData) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          final day = snapshot.data!;
+          return ListenableBuilder(
+            listenable: _controller,
+            builder: (context, _) => ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                Text(
+                  DateFormat('EEEE, d MMMM y', 'id_ID').format(day.date),
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 12),
+                StockSummaryCard(day: day),
+                const SizedBox(height: 16),
+                for (final variant in day.variants) ...[
+                  StockVariantCard(
+                    key: ValueKey(variant.productId),
+                    variant: variant,
+                    isSaving: _controller.isSaving(variant.productId),
+                    onSave: (quantity) =>
+                        _save(day, variant.productId, quantity),
+                  ),
+                  const SizedBox(height: 8),
+                ],
+                const SizedBox(height: 16),
+              ],
+            ),
+          );
+        },
+      ),
+    ),
+  );
+}

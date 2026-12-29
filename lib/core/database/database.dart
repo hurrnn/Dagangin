@@ -7,11 +7,12 @@ import 'tables.dart';
 export 'models.dart';
 
 part 'database.g.dart';
-part 'daily_recap_queries.dart';
 part 'product_queries.dart';
 part 'transaction_queries.dart';
 
-@DriftDatabase(tables: [Products, Transactions, TransactionItems])
+@DriftDatabase(
+  tables: [Products, Transactions, TransactionItems, DailyStockEntries],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase([QueryExecutor? executor])
     : super(
@@ -26,7 +27,7 @@ class AppDatabase extends _$AppDatabase {
       );
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -36,6 +37,11 @@ class AppDatabase extends _$AppDatabase {
     onCreate: (m) async {
       await m.createAll();
       await _seedProducts();
+    },
+    onUpgrade: (m, from, to) async {
+      if (from < 2) {
+        await m.createTable(dailyStockEntries);
+      }
     },
   );
 

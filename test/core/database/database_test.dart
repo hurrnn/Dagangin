@@ -3,6 +3,9 @@ import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'dart:async';
 
+import 'package:aplikasi_dagang/features/recap/data/recap_queries.dart';
+import 'package:aplikasi_dagang/features/recap/domain/recap_period.dart';
+
 void main() {
   late AppDatabase database;
 
@@ -91,13 +94,16 @@ void main() {
       7000,
     );
 
-    final recapIterator = StreamIterator(database.watchDailyRecap());
+    final range = RecapPeriodRange.forPeriod(RecapPeriod.daily, DateTime.now());
+    final recapIterator = StreamIterator(database.watchRecapSummary(range));
     await recapIterator.moveNext();
     expect(recapIterator.current.transactionCount, 1);
-    final variantsIterator = StreamIterator(database.watchTopVariants());
+    final variantsIterator = StreamIterator(database.watchTopVariants(range));
     await variantsIterator.moveNext();
     expect(variantsIterator.current, hasLength(2));
-    final historyIterator = StreamIterator(database.watchRecentTransactions());
+    final historyIterator = StreamIterator(
+      database.watchPeriodTransactions(range),
+    );
     await historyIterator.moveNext();
     expect(historyIterator.current, hasLength(1));
 

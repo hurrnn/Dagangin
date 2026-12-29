@@ -4,6 +4,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'core/constants/app_constants.dart';
 import 'core/database/database.dart';
 import 'core/utils/store_settings_controller.dart';
+import 'core/widgets/startup_failure_app.dart';
 import 'features/menu/pages/menu_page.dart';
 import 'features/pos/pages/pos_page.dart';
 import 'features/recap/pages/recap_page.dart';
@@ -13,7 +14,20 @@ Future<void> main() async {
   await initializeDateFormatting('id_ID');
   final database = AppDatabase();
   final storeSettings = StoreSettingsController(database: database);
-  await storeSettings.load();
+  try {
+    await storeSettings.load();
+  } catch (error, stackTrace) {
+    FlutterError.reportError(
+      FlutterErrorDetails(
+        exception: error,
+        stack: stackTrace,
+        library: 'aplikasi_dagang startup',
+        context: ErrorDescription('while opening local data'),
+      ),
+    );
+    runApp(StartupFailureApp(error: error));
+    return;
+  }
   runApp(MainApp(database: database, storeSettings: storeSettings));
 }
 

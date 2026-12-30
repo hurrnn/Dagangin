@@ -38,7 +38,9 @@ void main() {
                   StockVariantCard(
                     variant: day.variants.single,
                     isSaving: false,
+                    saveLabel: 'Hari ini',
                     onSave: (_) {},
+                    onClear: () {},
                   ),
                 ],
               ),
@@ -52,5 +54,31 @@ void main() {
     expect(find.text('Habis'), findsNothing);
     expect(find.textContaining('Sisa 2'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('clear action is available for filled stock', (tester) async {
+    var cleared = false;
+    const variant = StockVariantDay(
+      productId: 7,
+      productName: 'Ayam Suwir Pedas',
+      quantityMade: 10,
+      quantitySold: 8,
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: StockVariantCard(
+            variant: variant,
+            isSaving: false,
+            saveLabel: 'Besok',
+            onSave: (_) {},
+            onClear: () => cleared = true,
+          ),
+        ),
+      ),
+    );
+
+    await tester.tap(find.byTooltip('Kosongkan stok Ayam Suwir Pedas'));
+    expect(cleared, isTrue);
   });
 }

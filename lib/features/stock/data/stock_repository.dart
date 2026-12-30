@@ -77,6 +77,19 @@ ORDER BY p.name COLLATE NOCASE
         );
   }
 
+  Future<void> clearQuantityMade({
+    required int productId,
+    required DateTime day,
+  }) async {
+    await (_database.delete(_database.dailyStockEntries)
+          ..where(
+            (entry) =>
+                entry.productId.equals(productId) &
+                entry.stockDate.equals(_dateKey(day)),
+          ))
+        .go();
+  }
+
   String _dateKey(DateTime day) =>
       '${day.year.toString().padLeft(4, '0')}-'
       '${day.month.toString().padLeft(2, '0')}-'

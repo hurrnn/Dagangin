@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:aplikasi_dagang/core/database/database.dart';
 import 'package:aplikasi_dagang/features/stock/data/stock_repository.dart';
+import 'package:aplikasi_dagang/features/stock/domain/stock_date_selection.dart';
 import 'package:drift/native.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -94,5 +95,92 @@ void main() {
       ),
       throwsArgumentError,
     );
+  });
+
+  test('today sales do not reduce tomorrow stock', () async {
+    final product = (await database.watchActiveProducts().first).first;
+    final transactionId = await database.saveTransaction(
+      items: [CartItem(productId: product.id, quantity: 2)],
+      paymentMethod: 'qris',
+    );
+    final transaction = await (database.select(database.transactions)
+          ..where((row) => row.id.equals(transactionId)))
+        .getSingle();
+    final today = DateTime(
+      transaction.createdAt.year,
+      transaction.createdAt.month,
+      transaction.createdAt.day,
+    );
+    final tomorrow = StockDateSelection.tomorrow.dateFrom(today);
+    await repository.saveQuantityMade(
+      productId: product.id,
+      day: today,
+      quantity: 5,
+    );
+    await repository.saveQuantityMade(
+      productId: product.id,
+      day: tomorrow,
+      quantity: 7,
+    );
+
+    final todayStock = await repository.watchDay(today).first;
+    final tomorrowStock = await repository.watchDay(tomorrow).first;
+
+    expect(
+      todayStock.variants
+          .firstWhere((variant) => variant.productId == product.id)
+          .quantitySold,
+      2,
+    );
+    expect(
+      tomorrowStock.variants
+          .firstWhere((variant) => variant.productId == product.id)
+          .quantitySold,
+      0,
+    );
+    expect(
+      tomorrowStock.variants
+          .firstWhere((variant) => variant.productId == product.id)
+          .remaining,
+      7,
+    );
+  });
+
+  test('clearing a stock entry only removes its selected date entry', () async {
+    final product = (await database.watchActiveProducts().first).first;
+    final transactionId = await database.saveTransaction(
+      items: [CartItem(productId: product.id, quantity: 1)],
+      paymentMethod: 'qris',
+    );
+    final transaction = await (database.select(database.transactions)
+          ..where((row) => row.id.equals(transactionId)))
+        .getSingle();
+    final today = DateTime(
+      transaction.createdAt.year,
+      transaction.createdAt.month,
+      transaction.createdAt.day,
+    );
+    final tomorrow = StockDateSelection.tomorrow.dateFrom(today);
+    await repository.saveQuantityMade(
+      productId: product.id,
+      day: today,
+      quantity: 4,
+    );
+    await repository.saveQuantityMade(
+      productId: product.id,
+      day: tomorrow,
+      quantity: 9,
+    );
+
+    await repository.clearQuantityMade(productId: product.id, day: today);
+
+    final todayVariant = (await repository.watchDay(today).first).variants
+        .firstWhere((variant) => variant.productId == product.id);
+    final tomorrowVariant = (await repository.watchDay(tomorrow).first).variants
+        .firstWhere((variant) => variant.productId == product.id);
+    expect(todayVariant.quantityMade, isNull);
+    expect(tomorrowVariant.quantityMade, 9);
+    expect(await database.select(database.transactions).get(), hasLength(1));
+    expect(await database.select(database.transactionItems).get(), hasLength(1));
   });
 }

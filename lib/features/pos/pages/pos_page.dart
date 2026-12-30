@@ -27,7 +27,9 @@ class PosPage extends StatefulWidget {
 class _PosPageState extends State<PosPage> {
   late final PosController _controller;
   late final Stream<List<Product>> _products;
-  late final String _dateLabel;
+
+  String get _dateLabel =>
+      DateFormat('EEEE, d MMMM y', 'id_ID').format(DateTime.now());
 
   @override
   void initState() {
@@ -35,7 +37,6 @@ class _PosPageState extends State<PosPage> {
     _controller = PosController(widget.database);
     _controller.addListener(_onControllerChanged);
     _products = widget.database.watchActiveProducts();
-    _dateLabel = DateFormat('EEEE, d MMMM y', 'id_ID').format(DateTime.now());
   }
 
   @override

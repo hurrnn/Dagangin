@@ -9,12 +9,16 @@ class StockVariantCard extends StatefulWidget {
     required this.variant,
     required this.isSaving,
     required this.onSave,
+    required this.saveLabel,
+    this.onClear,
     super.key,
   });
 
   final StockVariantDay variant;
   final bool isSaving;
   final ValueChanged<int> onSave;
+  final VoidCallback? onClear;
+  final String saveLabel;
 
   @override
   State<StockVariantCard> createState() => _StockVariantCardState();
@@ -109,7 +113,9 @@ class _StockVariantCardState extends State<StockVariantCard> {
               const SizedBox(width: 8),
               IconButton.filled(
                 onPressed: widget.isSaving ? null : _save,
-                tooltip: 'Simpan jumlah ${widget.variant.productName}',
+                tooltip:
+                    'Simpan stok ${widget.saveLabel.toLowerCase()} '
+                    '${widget.variant.productName}',
                 icon: widget.isSaving
                     ? const SizedBox(
                         width: 20,
@@ -118,6 +124,14 @@ class _StockVariantCardState extends State<StockVariantCard> {
                       )
                     : const Icon(Icons.save_outlined),
               ),
+              if (widget.onClear != null) ...[
+                const SizedBox(width: 4),
+                IconButton(
+                  onPressed: widget.isSaving ? null : widget.onClear,
+                  tooltip: 'Kosongkan stok ${widget.variant.productName}',
+                  icon: const Icon(Icons.clear),
+                ),
+              ],
             ],
           ),
         ],

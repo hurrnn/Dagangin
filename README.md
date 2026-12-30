@@ -10,6 +10,7 @@ SQLite; alur utama kasir tidak memerlukan koneksi internet.
   kembalian.
 - Rekap omzet harian, metode pembayaran, varian terlaris, dan riwayat transaksi.
 - Kelola menu: tambah, ubah, aktifkan, atau nonaktifkan produk.
+- Pencatatan stok hari ini dan persiapan stok besok, dengan koreksi per varian.
 - Penyimpanan transaksi dan menu secara lokal.
 
 ## Screenshot referensi
